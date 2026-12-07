@@ -1,4 +1,5 @@
 import binascii
+import sys
 
 def reference_to_list(file_name):
     block_list = []
@@ -139,8 +140,11 @@ def find_accounts(req, req_size, type_list):
     return acc1, acc2
     
 def main():
-
-    file_name = input("File name: ")
+    if len(sys.argv) != 2:
+        print(f"Usage: python3 {sys.argv[0]} <filename>", file=sys.stderr)
+        sys.exit(1)
+    
+    file_name = sys.argv[1]
     b_list = reference_to_list(file_name)
     type_list, req_order = identify(b_list)
 
